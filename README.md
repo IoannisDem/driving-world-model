@@ -2,14 +2,20 @@
 
 LoRA fine-tune of [NVIDIA Cosmos-Predict2.5-2B](https://huggingface.co/nvidia/Cosmos-Predict2.5-2B) on front-camera video from the Waymo Open Dataset.
 
+For this experiment, the model was tuned for 10 epochs on Waymo driving clips and captions. The goal is to adapt the base world model so it generates videos that look like a car's forward camera: roads, traffic, weather, and street layout from the Waymo data.
+
+LoRA was applied only to the video diffusion transformer. The VAE and text encoder stayed frozen, so post-training updates a small set of adapter weights instead of the full model.
+
 The conversion step is inspired by NVIDIA's [`convert_waymo.py`](https://github.com/nvidia-cosmos/cosmos-predict2.5/blob/main/scripts/convert_waymo.py).
 
 ## Pipeline
 
-1. Copy the Waymo Open Dataset to S3. See [`scripts/move_data_to_s3/README.md`](scripts/move_data_to_s3/README.md).
-2. Convert each TFRecord into camera mp4s and `caption.jsonl`. See [`scripts/data_processing/nvidia_implementation/README.md`](scripts/data_processing/nvidia_implementation/README.md).
+The data copy, conversion, and training ran on EC2. Each step used an instance matched to the work: high network throughput for the dataset copy, many CPU cores for conversion, and multiple GPUs for LoRA training.
+
+1. Copy the Waymo Open Dataset to S3 on a `c6in.xlarge`, chosen for sustained network throughput. See [`scripts/move_data_to_s3/README.md`](scripts/move_data_to_s3/README.md).
+2. Convert each TFRecord into camera mp4s and `caption.jsonl` on a `c6i.8xlarge`, so several CPU workers can decode and encode segments in parallel. See [`scripts/data_processing/nvidia_implementation/README.md`](scripts/data_processing/nvidia_implementation/README.md).
 3. Write the train/validation split and `caption.txt` files. See [`scripts/post_process/README.md`](scripts/post_process/README.md).
-4. Download the training view and LoRA-train the model. See [`scripts/training/README.md`](scripts/training/README.md).
+4. Download the training view and LoRA-train the model on 8 GPUs. See [`scripts/training/README.md`](scripts/training/README.md).
 
 ## Sample outputs
 
