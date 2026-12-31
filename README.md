@@ -19,60 +19,32 @@ Each pair uses the same prompt. **Original** is the base Cosmos-Predict2.5 model
 
 The video is captured from a camera mounted on a car. The camera is facing forward. The video depicts a rainy street scene with a car driving down a residential road.
 
-<table>
-  <tr>
-    <th>Original</th>
-    <th>LoRA</th>
-  </tr>
-  <tr>
-    <td><video src="sample_outputs/1/original.mp4" controls width="420"></video></td>
-    <td><video src="sample_outputs/1/lora.mp4" controls width="420"></video></td>
-  </tr>
-</table>
+| Original | LoRA |
+| --- | --- |
+| ![Original rainy residential street](sample_outputs/1/original.gif) | ![LoRA rainy residential street](sample_outputs/1/lora.gif) |
 
 ### City street
 
 The video is captured from a camera mounted on a car. The camera is facing forward. The video depicts a city street with a mix of vehicles and pedestrians.
 
-<table>
-  <tr>
-    <th>Original</th>
-    <th>LoRA</th>
-  </tr>
-  <tr>
-    <td><video src="sample_outputs/2/original.mp4" controls width="420"></video></td>
-    <td><video src="sample_outputs/2/lora.mp4" controls width="420"></video></td>
-  </tr>
-</table>
+| Original | LoRA |
+| --- | --- |
+| ![Original city street](sample_outputs/2/original.gif) | ![LoRA city street](sample_outputs/2/lora.gif) |
 
 ### Rainy intersection
 
 The video is captured from a camera mounted on a car. The camera is facing forward. The video depicts a busy city street on a rainy day, with traffic lights and pedestrians holding umbrellas.
 
-<table>
-  <tr>
-    <th>Original</th>
-    <th>LoRA</th>
-  </tr>
-  <tr>
-    <td><video src="sample_outputs/6/original.mp4" controls width="420"></video></td>
-    <td><video src="sample_outputs/6/lora.mp4" controls width="420"></video></td>
-  </tr>
-</table>
+| Original | LoRA |
+| --- | --- |
+| ![Original rainy intersection](sample_outputs/6/original.gif) | ![LoRA rainy intersection](sample_outputs/6/lora.gif) |
 
 ### Downtown traffic
 
 The video is captured from a camera mounted on a car. The camera is facing forward. The video depicts a busy city street with multiple lanes of traffic, including cars and a bus.
 
-<table>
-  <tr>
-    <th>Original</th>
-    <th>LoRA</th>
-  </tr>
-  <tr>
-    <td><video src="sample_outputs/12/original.mp4" controls width="420"></video></td>
-    <td><video src="sample_outputs/12/lora.mp4" controls width="420"></video></td>
-  </tr>
-</table>
+| Original | LoRA |
+| --- | --- |
+| ![Original downtown traffic](sample_outputs/12/original.gif) | ![LoRA downtown traffic](sample_outputs/12/lora.gif) |
 
 More pairs are in [`sample_outputs/`](sample_outputs/). Each folder has `original.mp4`, `lora.mp4`, and the prompt in `text.txt`.
