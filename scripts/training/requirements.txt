@@ -1,0 +1,35 @@
+# Training environment for scripts/training.
+# CUDA 13.0 wheels. Install with:
+#   pip install -r scripts/training/requirements.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch
+torchvision
+
+# Cosmos-Predict2.5 LoRA training
+diffusers>=0.37.0
+transformers>=5.0.0
+accelerate>=0.31.0
+peft>=0.17.0
+huggingface_hub
+sentencepiece
+safetensors
+protobuf
+datasets
+numpy
+tqdm
+pillow
+
+# Video decode / encode
+imageio
+imageio-ffmpeg
+av
+
+# Config, S3, and local secrets
+pyyaml
+boto3
+python-dotenv
+
+# Logging
+tensorboard
+wandb

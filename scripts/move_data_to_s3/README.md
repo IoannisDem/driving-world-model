@@ -7,11 +7,13 @@ wget https://raw.githubusercontent.com/nv-tlabs/Cosmos-Drive-Dreams/refs/heads/m
 
 Copy the Waymo Open Dataset from Google Cloud Storage to S3 with `rclone`, run from a cloud VM (e.g. EC2) in the same region as your bucket.
 
+This copy used `c6in.xlarge` because the job is limited by network throughput: rclone streams each file from Google through the instance to S3, and this instance has a high sustained network baseline. Keep the instance in the same region as the S3 bucket.
+
 ## Prerequisites
 
 - Register and accept the license at https://waymo.com/open with the Google account you'll use.
 - An S3 bucket, and a machine with write access to it (e.g. an EC2 instance with an IAM role allowing `s3:ListBucket`, `s3:PutObject`, `s3:GetObject`).
-- A machine with a fast network connection. A small, non-burstable instance such as `m6i.xlarge` is enough, since data is streamed and not stored locally.
+- A machine with a fast network connection.
 
 ## 1. Install
 
